@@ -123,18 +123,19 @@ if (typeof bootstrap !== "undefined") {
   }
 }
 
-
 /* ==================================================
-   COMMON DYNAMIC CAPTCHA FUNCTION
+   COMMON CAPTCHA FUNCTION
+   Use for Exhibitor / Book Stall / Visitor / Contact
 ================================================== */
-function ledxSetupCaptcha(options) {
-  const captchaBox = document.getElementById(options.captchaBoxId);
-  const refreshBtn = document.getElementById(options.refreshBtnId);
-  const captchaInput = document.getElementById(options.inputId);
-  const captchaError = document.getElementById(options.errorId);
-  const form = document.getElementById(options.formId);
 
-  if (!captchaBox || !refreshBtn || !captchaInput || !captchaError || !form) {
+function ledxSetupCaptcha(config) {
+  const form = document.getElementById(config.formId);
+  const captchaBox = document.getElementById(config.captchaBoxId);
+  const refreshBtn = document.getElementById(config.refreshBtnId);
+  const captchaInput = document.getElementById(config.inputId);
+  const captchaError = document.getElementById(config.errorId);
+
+  if (!form || !captchaBox || !refreshBtn || !captchaInput || !captchaError) {
     return;
   }
 
@@ -187,9 +188,8 @@ function ledxSetupCaptcha(options) {
 
       captchaError.textContent = "Captcha does not match.";
       captchaInput.classList.add("captcha-invalid");
-      captchaInput.focus();
-
       generateCaptcha(false);
+      captchaInput.focus();
 
       return false;
     }
@@ -201,13 +201,13 @@ function ledxSetupCaptcha(options) {
   generateCaptcha(true);
 }
 
-
 /* ==================================================
-   INIT ALL CAPTCHA
+   RUN CAPTCHA AFTER PAGE LOAD
 ================================================== */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-  /* Exhibitor Form Captcha */
+  /* Become Exhibitor Form */
   ledxSetupCaptcha({
     formId: "ledxExhibitorForm",
     captchaBoxId: "ledxCaptchaBox",
@@ -216,13 +216,31 @@ document.addEventListener("DOMContentLoaded", function () {
     errorId: "ledxCaptchaError"
   });
 
-  /* Visitor Registration Form Captcha */
+  /* Book My Stall Form */
+  ledxSetupCaptcha({
+    formId: "ledxBookStallForm",
+    captchaBoxId: "ledxBookCaptchaBox",
+    refreshBtnId: "ledxBookRefreshCaptcha",
+    inputId: "ledxBookCaptchaInput",
+    errorId: "ledxBookCaptchaError"
+  });
+
+  /* Visitor Registration Form */
   ledxSetupCaptcha({
     formId: "ledxVisitorForm",
     captchaBoxId: "ledxVisitorCaptchaBox",
     refreshBtnId: "ledxVisitorRefreshCaptcha",
     inputId: "ledxVisitorCaptchaInput",
     errorId: "ledxVisitorCaptchaError"
+  });
+
+  /* Contact Form */
+  ledxSetupCaptcha({
+    formId: "ledxContactForm",
+    captchaBoxId: "ledxContactCaptchaBox",
+    refreshBtnId: "ledxContactRefreshCaptcha",
+    inputId: "ledxContactCaptchaInput",
+    errorId: "ledxContactCaptchaError"
   });
 
 });
