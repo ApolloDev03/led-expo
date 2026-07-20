@@ -243,4 +243,49 @@ document.addEventListener("DOMContentLoaded", function () {
     errorId: "ledxContactCaptchaError"
   });
 
+});/* ==================================================
+   VISITOR TYPE TAB FIELDS
+================================================== */
+
+const visitorTypeInputs = document.querySelectorAll("[data-visitor-tab]");
+const visitorPanels = document.querySelectorAll("[data-visitor-panel]");
+
+function ledxVisitorToggleFields(activeType) {
+  visitorTypeInputs.forEach(function (input) {
+    const label = input.closest(".ledx-radio-box");
+
+    if (input.dataset.visitorTab === activeType) {
+      label.classList.add("is-active");
+    } else {
+      label.classList.remove("is-active");
+    }
+  });
+
+  visitorPanels.forEach(function (panel) {
+    const isActive = panel.dataset.visitorPanel === activeType;
+
+    panel.classList.toggle("is-active", isActive);
+
+    panel.querySelectorAll("input, select, textarea").forEach(function (field) {
+      if (isActive) {
+        field.disabled = false;
+
+        if (field.dataset.required === "true") {
+          field.required = true;
+        }
+      } else {
+        field.disabled = true;
+        field.required = false;
+        field.value = "";
+      }
+    });
+  });
+}
+
+visitorTypeInputs.forEach(function (input) {
+  input.addEventListener("change", function () {
+    ledxVisitorToggleFields(this.dataset.visitorTab);
+  });
 });
+
+ledxVisitorToggleFields("india");
